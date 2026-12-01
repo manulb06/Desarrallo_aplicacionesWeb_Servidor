@@ -1,15 +1,15 @@
 <?php
 /**
-* Primer ejemplo de conexión a una base de datos MySQL/Mariadb
+* Primer ejemplo de inserción de datos a una base de datos MySQL/Mariadb
 * Este ejemplo corresponde a programación funcional mediante 
 * funciones mysqli
 */
 
 // Database credentials
 $host = "localhost";
-$username = "teleasistencia1";
+$username = "teleasistencia";
 $password = "1234";
-$dbname = "teleasistencia1";
+$dbname = "teleasistencia";
 
 // 1. Create database connection
 $conn = mysqli_connect($host, $username, $password, $dbname);
@@ -18,6 +18,12 @@ $conn = mysqli_connect($host, $username, $password, $dbname);
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
-echo "Connected successfully.<br><br>";
+// Insertamos una tupla en BD
+$query = "DELETE FROM `usuarios` WHERE `usuario` = 'userPHP'";
+$result = mysqli_query($conn, $query);
+
+var_dump($result);
+
+mysqli_close($conn);
 
 ?>

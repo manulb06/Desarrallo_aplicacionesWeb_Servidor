@@ -1,9 +1,9 @@
-<<?php
+<?php
+
 // Database credentials
 $host = "localhost";
-$username = "teleasistencia1";
+$username = "teleasistencia";
 $password = "1234";
-$dbname = "teleasistencia1";
-
+$dbname = "teleasistencia";
 
 ?>

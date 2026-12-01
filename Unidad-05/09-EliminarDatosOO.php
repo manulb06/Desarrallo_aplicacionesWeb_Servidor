@@ -7,9 +7,9 @@
 
 // Database credentials
 $host = "localhost";
-$username = "teleasistencia1";
+$username = "teleasistencia";
 $password = "1234";
-$dbname = "teleasistencia1";
+$dbname = "teleasistencia";
 
 // 1. Create database connection
 $mysqli = new mysqli($host, $username, $password, $dbname);
@@ -19,9 +19,9 @@ if ($mysqli == null) {
     die("Connection failed ");
 }
 
-// 3. Insert data
-$mysqli->query("INSERT INTO `usuario`(`usuario`, `contrasenia`, `rol`) 
-          VALUES ('userPHPOO','1234','php')");
+// 3. Delete data
+$query = "DELETE FROM `usuarios` WHERE `usuario` = 'userPHPOO'";
+$mysqli->query($query);
 
 // 4. Destroy object
 $mysqli->close();

@@ -7,10 +7,9 @@
 
 // Database credentials
 $host = "localhost";
-$username = "teleasistencia1";
+$username = "teleasistencia";
 $password = "1234";
-$dbname = "teleasistencia1";
-
+$dbname = "teleasistencia";
 
 // 1. Create database connection
 $mysqli = new mysqli($host, $username, $password, $dbname);
@@ -19,21 +18,18 @@ $mysqli = new mysqli($host, $username, $password, $dbname);
 if ($mysqli == null) {
     die("Connection failed ");
 }
-// Insertamos una tupla en BD
-$stmt = $mysqli->prepare("SELECT * FROM `usuarios` WHERE `rol` = ?");
 
-$rol = 'ps';
-$stmt->bind_param("s", $rol); 
+// Consulta preparada, paso 1: preparación
+$stmt = $mysqli->prepare("DELETE FROM `usuarios` WHERE `usuario` = ?");
+
+// Consulta preparada, paso 2: enlaza los valores y ejecuta la consulta
+$usuario = 'userPS1';
+$stmt->bind_param("s", $usuario); 
 
 $stmt->execute();
 
-$result = $stmt->get_result();
 
-// Recorremos los registros
-while ($tupla = $result->fetch_assoc()) {
-    echo $tupla["usuario"] . "<br>";
-}
-
+// 4. Destroy object
 $stmt->close();
 $mysqli->close();
 

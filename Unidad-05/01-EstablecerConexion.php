@@ -1,9 +1,15 @@
 <?php
+/**
+* Primer ejemplo de conexión a una base de datos MySQL/Mariadb
+* Este ejemplo corresponde a programación funcional mediante 
+* funciones mysqli
+*/
+
 // Database credentials
 $host = "localhost";
-$username = "teleasistencia1";
+$username = "teleasistencia";
 $password = "1234";
-$dbname = "teleasistencia1";
+$dbname = "teleasistencia";
 
 // 1. Create database connection
 $conn = mysqli_connect($host, $username, $password, $dbname);
@@ -14,8 +20,6 @@ if (!$conn) {
 }
 echo "Connected successfully.<br><br>";
 
-$query = "UPDATE `usuario` SET `contrasenia`='5678' WHERE `usuario`='userPHP'";
-mysqli_query($conn, $query);
-echo "Datos actualizados correctamente";
+mysqli_close($conn);
 
 ?>

@@ -1,51 +1,54 @@
-<?php
-
-
+<?php 
+// Incluimos la biblioteca de funciones
 require_once("BibliotecaBD.inc.php");
 
-$errorUsuario=false;
-$errorContrasenia=false;
-$errorRol=false;
-
-if($_SERVER["REQUEST_METHOD"] == "POST")
+if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["formInsertarUsuario"]))
 {
-    if(isset($_POST["InsertarDatos"]))
+    if(isset($_POST["usuario"]) && !empty($_POST["usuario"]))
     {
-        if(isset($_POST["usuario"]) && !empty($_POST["usuario"]))
-        {
-            $usuario = $_POST["usuario"];
-        }else{
-            $errorUsuario=true;
-        }
-        if(isset($_POST["contrasenia"]) && !empty($_POST["contrasenia"]))
-        {
-            $contrasenia = $_POST["contrasenia"];
-        }else{
-            $errorContrasenia=true;
-        }
-        if(isset($_POST["rol"]) && !empty($_POST["rol"]))
-        {
-            $rol = $_POST["rol"];
-        }else{
-            $errorRol=true;
-        }
-        if( !isset($errorContrasenia) && !isset($errorRol) && !isset($errorUsuario)){
-        insertarUsuario($usuario,$contrasenia,$rol);
-        }
+        $usuario = $_POST["usuario"];
     }
+    else 
+    {
+        $errorUsuario = true;
+    }// $_POST["usuario"]
 
-}
+    if(isset($_POST["contrasenia"]) && !empty($_POST["contrasenia"]))
+    {
+        $contrasenia = $_POST["contrasenia"];
+    }
+    else 
+    {
+        $errorContrasenia = true;
+    }// $_POST["contrasenia"]
 
+    if(isset($_POST["rol"]) && !empty($_POST["rol"]))
+    {
+        $rol = $_POST["rol"];
+    }
+    else 
+    {
+        $errorRol = true;
+    }// $_POST["rol"]
+
+    // Si todos los datos son correctos...
+    if(!isset($errorUsuario) && !isset($errorContrasenia) && !isset($errorRol))
+    {
+        insertarUsuario($usuario,$contrasenia,$rol);
+        header("Location:ConsultarUsuarios.php");
+        exit();
+    }
+    
+}// request_method
 
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
     <head>
-        <meta charset="UTF-8">
-        <title>Insertar Datos</title>
+        <meta charset="utf-8">
+        <title>Formulario de alta de usuarios</title>
     </head>
-     <body>
+    <body>
         <form action="<?= $_SERVER["PHP_SELF"]; ?>" method="post">
             <?php
             if(isset($errorUsuario) && $errorUsuario):
@@ -78,4 +81,3 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
         </form>
     </body>
 </html>
-

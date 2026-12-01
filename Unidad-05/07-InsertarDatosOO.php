@@ -7,10 +7,9 @@
 
 // Database credentials
 $host = "localhost";
-$username = "teleasistencia1";
+$username = "teleasistencia";
 $password = "1234";
-$dbname = "teleasistencia1";
-
+$dbname = "teleasistencia";
 
 // 1. Create database connection
 $mysqli = new mysqli($host, $username, $password, $dbname);
@@ -19,15 +18,12 @@ $mysqli = new mysqli($host, $username, $password, $dbname);
 if ($mysqli == null) {
     die("Connection failed ");
 }
-// Insertamos una tupla en BD
-$query = "SELECT * FROM `usuarios`";
-$result = $mysqli->query($query);
 
-// Recorremos los registros
-while ($tupla = $result->fetch_assoc()) {
-    echo $tupla["usuario"] . "<br>";
-}
+// 3. Insert data
+$mysqli->query("INSERT INTO `usuarios`(`usuario`, `contrasenia`, `rol`) 
+          VALUES ('userPHPOO','1234','php')");
 
+// 4. Destroy object
 $mysqli->close();
 
 
